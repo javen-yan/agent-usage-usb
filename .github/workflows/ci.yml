@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  host:
+    name: Host
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cmd/agent-usage-usb
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: cmd/agent-usage-usb/go.mod
+          cache-dependency-path: cmd/agent-usage-usb/go.sum
+
+      - name: Check formatting
+        run: test -z "$(gofmt -l .)"
+
+      - name: Test
+        run: go test ./...
+
+      - name: Build
+        run: go build -o agent-usage-usb .
+
+      - name: Smoke test payload
+        run: ./agent-usage-usb -once
+
+  firmware:
+    name: Firmware
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Build ST7789 firmware
+        run: pio run -e lcd_st7789

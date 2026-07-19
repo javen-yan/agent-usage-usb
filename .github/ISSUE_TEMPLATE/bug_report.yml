@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a problem with the host app, firmware, or display behavior.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Host app
+        - Firmware
+        - Touch/UI
+        - Serial protocol
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Host OS
+      placeholder: macOS 15, Windows 11, Ubuntu 24.04
+  - type: input
+    id: board
+    attributes:
+      label: Board/display
+      placeholder: LCDWiki ESP32-32E ST7789 240x320
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or serial frame
+      render: text
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: "1. Run ...\n2. Tap ...\n3. See ..."

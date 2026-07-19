@@ -1,0 +1,28 @@
+.pio
+.vscode/.browse.c_cpp.db*
+.vscode/c_cpp_properties.json
+.vscode/launch.json
+.vscode/ipch
+.vscode/*
+!.vscode/extensions.json
+
+# Build outputs
+dist/
+*.bin
+*.elf
+*.map
+*.tar.gz
+*.zip
+
+# Local host binaries
+cmd/agent-usage-usb/agent-usage-usb
+cmd/agent-usage-usb/agent-usage-usb.exe
+
+# Local config
+agentdeck.env
+config.env
+
+# OS/editor noise
+.DS_Store
+*.swp
+*.tmp
